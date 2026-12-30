@@ -32,6 +32,7 @@ fi
 rm -rf /tmp/luci-*
 
 exit 0
+endef
 
 define Package/$(PKG_NAME)/postrm
 #!/bin/sh
