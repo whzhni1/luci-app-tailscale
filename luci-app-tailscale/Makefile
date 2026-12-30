@@ -24,13 +24,14 @@ endef
 define Package/$(PKG_NAME)/postinst
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] && exit 0
-/etc/init.d/tailscale enable
-( setsid /etc/init.d/tailscale start </dev/null >/dev/null 2>&1 & )
+if [ "$${PKG_UPGRADE}" != "1" ]; then
+	/etc/init.d/tailscale enable
+	( setsid /etc/init.d/tailscale start </dev/null >/dev/null 2>&1 & )
+fi
 /etc/init.d/rpcd reload >/dev/null 2>&1 || true
 rm -rf /tmp/luci-*
 
 exit 0
-endef
 
 define Package/$(PKG_NAME)/postrm
 #!/bin/sh
