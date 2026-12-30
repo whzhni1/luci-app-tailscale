@@ -440,6 +440,11 @@ function setConfig(p) {
 	return { ok: true, applied: cleared, deferred: !cleared, fallback_auto: true, derp_preferred_region: '0' };
 }
 
+function nodeName(n) {
+	let label = split('' + (n.DNSName || ''), '.')[0];
+	return label || '' + (n.HostName || '');
+}
+
 function buildStatus(p) {
 	let bin = bindir();
 	let channel = cfg('update', 'channel', 'custom');
@@ -513,7 +518,7 @@ function buildStatus(p) {
 			if (pr.LastSeen != null) ls = pr.LastSeen;
 			if (pr.Relay != null) relay = trim('' + pr.Relay);
 			if (pr.CurAddr != null) curAddr = trim('' + pr.CurAddr);
-			res.peers[length(res.peers)] = { key: nk, name: pr.HostName || '', dns: pr.DNSName || '', ip: pip, os: pr.OS || '', online: online, active: pr.Active == true, direct: (online && curAddr != '' && relay == ''), relay: relay, lastseen: ls, exit_option: pr.ExitNodeOption == true, exit_active: pr.ExitNode == true, approved: appr, pending: pend, rx_bytes: pr.RxBytes || 0, tx_bytes: pr.TxBytes || 0 };
+			res.peers[length(res.peers)] = { key: nk, name: nodeName(pr), dns: pr.DNSName || '', ip: pip, os: pr.OS || '', online: online, active: pr.Active == true, direct: (online && curAddr != '' && relay == ''), relay: relay, lastseen: ls, exit_option: pr.ExitNodeOption == true, exit_active: pr.ExitNode == true, approved: appr, pending: pend, rx_bytes: pr.RxBytes || 0, tx_bytes: pr.TxBytes || 0 };
 		}
 	}
 	let dev = cfg('main', 'tun', 'tailscale0');
